@@ -1,0 +1,70 @@
+#include<stdio.h>
+#include<conio.h>
+
+struct node
+{
+	int data;
+	struct node *left,*right;
+};
+struct node *root=NULL;
+
+struct node *Insert(struct node *r,int val);
+struct node *Create(int val);
+void Inorder(struct node *r);
+
+void main()
+{
+	clrscr();
+
+	//printf("\nEnter data : ");
+	//scanf("%d",&val);
+
+	root=Insert(root,50);
+	Insert(root,30);
+	Insert(root,70);
+	Insert(root,1);
+	Insert(root,33);
+	Insert(root,100);
+	Inorder(root);
+	getch();
+}
+
+struct node *Insert(struct node *r,int val)
+{
+
+
+	if(r==0)
+	{
+		r=Create(val);
+		return r;
+	}
+	else if(val < r->data)
+		r->left=Insert(r->left,val);
+
+	else if(val > r->data)
+		r->right=Insert(r->right,val);
+
+	return r;
+
+}
+struct node *Create(int val)
+{
+	struct node *newnode=(struct node *)malloc(sizeof(struct node));
+	newnode->data=val;
+	newnode->left=0;
+	newnode->right=0;
+
+	return newnode;
+}
+
+void Inorder(struct node *r)
+{
+	if(r==0)
+		return;
+	else
+	{
+		Inorder(r->left);
+		printf("%d, ",r->data);
+		Inorder(r->right);
+	}
+}

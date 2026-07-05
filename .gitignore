@@ -1,0 +1,13 @@
+# Ignore compiled artifacts
+*.exe
+*.o
+*.out
+*.obj
+*.log
+
+# Ignore temporary and workspace files
+*.zip
+tempCodeRunnerFile.c
+
+# Ignore Visual Studio Code settings
+.vscode/
